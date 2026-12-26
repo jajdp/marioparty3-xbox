@@ -5,6 +5,16 @@ All notable changes to this repository. Dates are `YYYY-MM-DD`.
 This file is not translated: it is a historical record that grows with each version, and
 translating it would mean two histories that drift apart.
 
+## [1.0.7] — 2026-12-26
+
+### Changed
+
+- **It has now been played on an Xbox Series S, and it runs well.** The README used to say that console
+  had never been tried, because it had not. It is the same package as on the Series X, with nothing
+  changed for it. The game's own counter reads 60 FPS on it too. It is also the first time the
+  0.1.0.6 package is played with a controller, which the README listed as pending. The recipe and the
+  tools are the same as in 1.0.6.
+
 ## [1.0.6] — 2026-11-03
 
 ### Changed

@@ -2,7 +2,7 @@
 
 How to take **Mario Party 3: Recompiled**
 ([`n64hub/mario-party-3-recomp`](https://github.com/n64hub/mario-party-3-recomp)) — a static
-recompilation built on **N64Recomp + RT64** — to an **Xbox Series X in Developer Mode**.
+recompilation built on **N64Recomp + RT64** — to an **Xbox Series X or Series S in Developer Mode**.
 
 *(Español: [README.es.md](README.es.md))*
 
@@ -13,12 +13,12 @@ and the ROM.
 
 ## Which console this was tested on
 
-**An Xbox Series X**, in Developer Mode. Both consoles this was built and tested on are Series X,
-so that is the only hardware anything here covers.
+**An Xbox Series X and an Xbox Series S**, both in Developer Mode.
 
-**A Series S has never been tried — not once.** It is a different machine: less memory available
-to a game and a weaker GPU. This may work on one, it may run slower, or it may not start at all;
-nothing here has been measured on it.
+- **Series X** — where it was built and measured. Any figure here that does not name a console comes
+  from this one.
+- **Series S** — played with a controller in December 2026, and **it runs well**: the same package, with
+  nothing changed for this console. The game's own counter reads **60 FPS** on it too.
 
 ## Where this port stands
 
@@ -36,7 +36,7 @@ Xbox Series X:
 | ✅ **60 FPS**, measured with the game's own counter | The logic runs at 30 Hz and RT64 interpolates; the counter reports presented frames |
 | ✅ The launcher comes up, and the ROM validates by itself | From `LocalState`, with no dialog |
 | ✅ The intro draws **complete**, at 1920×1080, with no black surfaces | The ubershader culling fix and the mipmap addressing fix doing their job from the first launch — see [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md) |
-| ✅ **Boards and minigames play** | Tested with a controller on an Xbox Series X on 2026-11-01 — on package **0.1.0.3**, built from v0.2.7. The 0.1.0.6 package above has been booted and measured, not yet played through with a controller |
+| ✅ **Boards and minigames play** | Tested with a controller on an Xbox Series X on 2026-11-01 — on package **0.1.0.3**, built from v0.2.7. The 0.1.0.6 package above has been played with a controller on an Xbox Series S, in December 2026 |
 | ✅ The opening cutscene is drawn at an exact 4:3 | 1438 × 1079 px, measured on the console itself, on package 0.1.0.5 |
 
 **Six faults found while playing, and none of them is the port's.** All six are the game

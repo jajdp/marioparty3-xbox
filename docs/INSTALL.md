@@ -3,8 +3,8 @@
 *(Español: [INSTALL.es.md](INSTALL.es.md))*
 
 ⚠ **Read "Where this port stands" in the [`README.md`](../README.md) before spending an evening
-on this.** The game boots, draws, takes a controller and runs at 60 FPS; it has not been played
-through with a controller in hand.
+on this.** The game boots, draws, takes a controller and runs at 60 FPS; it has been played
+with a controller, but not from start to finish.
 
 ## 0. Where the commands go
 

@@ -3,8 +3,8 @@
 *(English: [INSTALL.md](INSTALL.md))*
 
 ⚠ **Lee «En qué punto está el port» del [`README.es.md`](../README.es.md) antes de dedicarle una
-tarde.** El juego arranca, dibuja, responde al mando y va a 60 FPS; no se ha jugado entero con
-un mando delante.
+tarde.** El juego arranca, dibuja, responde al mando y va a 60 FPS; se ha jugado con mando,
+pero no de principio a fin.
 
 ## 0. Dónde se escriben las órdenes
 

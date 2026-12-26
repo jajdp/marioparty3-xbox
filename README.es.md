@@ -2,7 +2,7 @@
 
 Cómo llevar **Mario Party 3: Recompiled**
 ([`n64hub/mario-party-3-recomp`](https://github.com/n64hub/mario-party-3-recomp)) —una recompilación
-estática hecha con **N64Recomp + RT64**— a una **Xbox Series X en modo desarrollador**.
+estática hecha con **N64Recomp + RT64**— a una **Xbox Series X o Series S en modo desarrollador**.
 
 *(English: [README.md](README.md))*
 
@@ -13,12 +13,12 @@ cambia es el nombre del objetivo de CMake y la ROM.
 
 ## En qué consola se probó
 
-**Una Xbox Series X**, en modo desarrollador. Las dos consolas en las que se compiló y se probó
-son Series X, así que es el único hardware que cubre lo que se afirma aquí.
+**En una Xbox Series X y en una Xbox Series S**, las dos en modo desarrollador.
 
-**En una Series S no se ha probado nunca, ni una vez.** Es otra máquina: menos memoria disponible
-para un juego y una GPU más débil. Puede que funcione, puede que vaya más lento o puede que ni
-arranque; aquí no se ha medido nada de eso.
+- **Series X** — donde se construyó y se midió. Toda cifra de aquí que no nombre una consola sale de
+  esta.
+- **Series S** — jugado con mando en diciembre de 2026, y **va bien**: es el mismo paquete, sin cambiar
+  nada para esta consola. El contador del propio juego también marca **60 FPS**.
 
 ## En qué punto está el port
 
@@ -36,7 +36,7 @@ que más tiene que contar. Medido en una Xbox Series X:
 | ✅ **60 FPS**, medidos con el contador del propio juego | La lógica corre a 30 Hz y RT64 interpola; el contador mide fotogramas presentados |
 | ✅ El launcher sale y la ROM se valida sola | Desde `LocalState`, sin diálogo |
 | ✅ La intro se dibuja **completa**, a 1920×1080 y sin superficies negras | El arreglo del culling del ubershader y el de los modos del mipmap funcionan desde el primer arranque — ver [`docs/HOW-IT-WORKS.es.md`](docs/HOW-IT-WORKS.es.md) |
-| ✅ **Los tableros y los minijuegos se juegan** | Probado con mando en una Xbox Series X el 2026-11-01 — con el paquete **0.1.0.3**, construido desde la v0.2.7. El 0.1.0.6 de arriba está arrancado y medido, pero aún no jugado con mando |
+| ✅ **Los tableros y los minijuegos se juegan** | Probado con mando en una Xbox Series X el 2026-11-01 — con el paquete **0.1.0.3**, construido desde la v0.2.7. El 0.1.0.6 de arriba se ha jugado con mando en una Xbox Series S, en diciembre de 2026 |
 | ✅ La cinemática de apertura se dibuja a 4:3 exacto | 1438 × 1079 px, medidos en la propia consola, con el paquete 0.1.0.5 |
 
 **Seis fallos encontrados jugando, y ninguno es del port.** Los seis son del proyecto del juego,
