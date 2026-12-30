@@ -5,6 +5,43 @@ All notable changes to this repository. Dates are `YYYY-MM-DD`.
 This file is not translated: it is a historical record that grows with each version, and
 translating it would mean two histories that drift apart.
 
+## [1.1.0] — 2026-12-30
+
+**The recipe, made again: the one before could not be followed.** Tried from an empty folder, it stopped at the step that puts in the patches, which
+were not where it said, and further on it asked for a `uwp/` project that this repository described but did not carry. Now everything is either here
+or is fetched at a fixed commit, and the guide was followed from an empty folder to the package, and the package on the console, before this
+version went out.
+
+### Fixed
+
+- **Specks, dashes and a thin line down the screen, with the antialiasing on**, which is how the game comes. On the console the renderer was asking for
+  a point of each pixel that the hardware does not look at. In the opening, the loose dots in each photo go from 824 to 91, about as many as with no
+  antialiasing, and the photos with the line, from 43 to none (`docs/HOW-IT-WORKS.md`, "The antialiasing").
+- **The game's own patches for its libraries now go in.** The recipe used to mark them as applied without applying them, so the fix for
+  [#62](https://github.com/n64hub/mario-party-3-recomp/issues/62), which travels inside one of them, never arrived. On the console it changes nothing
+  you can see: the memory it is about was already cut down there.
+
+### Changed
+
+- **Four scripts, one after another:** `preparar.ps1`, `roms.ps1`, `compilar.ps1` and `empaquetar.ps1`. They leave a log of every step and stop at the
+  first one that fails, saying which.
+- **MSYS2 and LLVM 19 are no longer needed.** The part that goes in the N64's own code is compiled with the clang inside Zig, which the first script
+  fetches.
+- The changes to the game and its libraries are five patches in `patches/`, with what each one does written at the top. The tools that used to make them
+  on the fly are gone: `parche_uwp_build.py`, `parche_data_path.py`, `resolver_conflictos.py` and `sellar.cmake`.
+- The console's side of the program is here too: `src/main.cpp` and `package/Package.appxmanifest`.
+- All the documentation is written again, in both languages, with two new pages: `docs/DEPENDENCIES.md` and `docs/ASSETS.md`.
+
+### Added
+
+- The package comes out with your certificate and with pictures of its own, drawn by the recipe; `docs/ASSETS.md` says how to put yours.
+- A seed package, for when the console says there is no room (`docs/INSTALL.md`).
+- The game leaves on the console what it did when it started, how many frames per second it ran at and any crash, in files the portal shows.
+
+### Still the same
+
+- The game is v0.2.13. Its authors have gone on since then; this recipe stays with the version that has been played on the consoles.
+
 ## [1.0.7] — 2026-12-26
 
 ### Changed

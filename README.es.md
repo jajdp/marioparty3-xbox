@@ -1,164 +1,99 @@
-# Mario Party 3 en Xbox — el port UWP
+# Mario Party 3 en Xbox — un port UWP
 
-Cómo llevar **Mario Party 3: Recompiled**
-([`n64hub/mario-party-3-recomp`](https://github.com/n64hub/mario-party-3-recomp)) —una recompilación
-estática hecha con **N64Recomp + RT64**— a una **Xbox Series X o Series S en modo desarrollador**.
+Cómo coger [Mario Party 3: Recompiled](https://github.com/n64hub/mario-party-3-recomp) v0.2.13, que convierte el juego de la Nintendo 64 en un
+programa para PC, y ejecutarlo **en una Xbox Series X o Series S en modo desarrollador**.
 
 *(English: [README.md](README.md))*
 
-Los tres juegos de este motor
-([`n64hub/mario-party-engine`](https://github.com/n64hub/mario-party-engine)) fijan los mismos
-cuatro commits de bibliotecas, así que esta misma receta construye cualquiera de ellos: lo que
-cambia es el nombre del objetivo de CMake y la ROM.
+No es un emulador. Es el programa de sus autores, compilado para la consola, y va a 60 FPS.
+
+**Hace falta tu ROM del juego**, la de Estados Unidos. Aquí no hay ninguna, ni se dice de dónde sacarla.
+
+**Para compilarlo e instalarlo: [docs/INSTALL.es.md](docs/INSTALL.es.md)**, de una carpeta vacía al juego en la consola.
 
 ## En qué consola se probó
 
-**En una Xbox Series X y en una Xbox Series S**, las dos en modo desarrollador.
+**En una Xbox Series X y en una Xbox Series S**, las dos en modo desarrollador, y en las dos se ha jugado con un mando. Lo que está probado y lo
+que no, y con qué paquete, en [cómo se verificó](docs/HOW-IT-WORKS.es.md#cómo-se-verificó).
 
-- **Series X** — donde se construyó y se midió. Toda cifra de aquí que no nombre una consola sale de
-  esta.
-- **Series S** — jugado con mando en diciembre de 2026, y **va bien**: es el mismo paquete, sin cambiar
-  nada para esta consola. El contador del propio juego también marca **60 FPS**.
+Si lo juegas, [di aquí cómo te ha ido](https://github.com/jajdp/marioparty3-xbox/issues).
 
-## En qué punto está el port
-
-Construido desde la **v0.2.13** del juego. La receta se volvió a comprobar contra ella el
-2026-11-03, corriendo `tools/parche_uwp_build.py` sobre un checkout limpio de la v0.2.13: sus tres
-cambios aplicaron, y los dos archivos que reescribe salieron **idénticos** al árbol del que se
-construye este port. Los tres commits de bibliotecas que fija esta familia tampoco se mueven entre
-la v0.2.10 y la v0.2.13, así que los parches UWP de worleydl y las cuatro resoluciones de
-conflictos caen igual que antes. Es el único de los tres que se ha jugado de verdad, así que es el
-que más tiene que contar. Medido en una Xbox Series X:
+## Qué hay aquí
 
 | | |
 |---|---|
-| ✅ Arranca, dibuja y responde al mando | Paquete «Mario Party 3 Recomp» 0.1.0.6, construido desde la v0.2.13 e instalado por el Device Portal el 2026-11-03 |
-| ✅ **60 FPS**, medidos con el contador del propio juego | La lógica corre a 30 Hz y RT64 interpola; el contador mide fotogramas presentados |
-| ✅ El launcher sale y la ROM se valida sola | Desde `LocalState`, sin diálogo |
-| ✅ La intro se dibuja **completa**, a 1920×1080 y sin superficies negras | El arreglo del culling del ubershader y el de los modos del mipmap funcionan desde el primer arranque — ver [`docs/HOW-IT-WORKS.es.md`](docs/HOW-IT-WORKS.es.md) |
-| ✅ **Los tableros y los minijuegos se juegan** | Probado con mando en una Xbox Series X el 2026-11-01 — con el paquete **0.1.0.3**, construido desde la v0.2.7. El 0.1.0.6 de arriba se ha jugado con mando en una Xbox Series S, en diciembre de 2026 |
-| ✅ La cinemática de apertura se dibuja a 4:3 exacto | 1438 × 1079 px, medidos en la propia consola, con el paquete 0.1.0.5 |
+| `tools/` | Cuatro guiones que van de una carpeta vacía a un paquete firmado: descargan, buscan tu ROM, compilan y empaquetan, con todo en la versión exacta con la que esto se probó. Y los que usan ellos |
+| `patches/` | Lo que cambia en el juego y en sus bibliotecas, un parche para cada una. Cada parche empieza diciendo qué hace y de quién es |
+| `src/` | La entrada para la consola |
+| `package/` | El manifiesto. No hay nada que editar |
+| `docs/` | [El paso a paso](docs/INSTALL.es.md), [cómo funciona](docs/HOW-IT-WORKS.es.md), [las versiones exactas](docs/DEPENDENCIES.es.md) y [las imágenes del paquete](docs/ASSETS.es.md), en inglés y en español |
 
-**Seis fallos encontrados jugando, y ninguno es del port.** Los seis son del proyecto del juego,
-se reproducen en su propia compilación de Windows, y se reportaron aguas arriba. **Los seis están
-ya arreglados ahí**, cuatro de ellos el mismo día en que se reportaron:
+## Qué **no** hay aquí
 
-| | Qué era | Cómo está |
+Ni ROM, ni nada sacado de una, ni programa compilado, ni paquete, ni arte, ni certificado de firma, ni ninguna de las bibliotecas que van en el
+paquete: los guiones las traen de donde las publican sus autores. Mira [`NOTICE.es.md`](NOTICE.es.md).
+
+## Lo que hace falta antes
+
+| | |
+|---|---|
+| Un PC | Con Windows 10 u 11, Git, Python 3 y Visual Studio 2022. [INSTALL.es.md](docs/INSTALL.es.md) dice qué partes de él |
+| Tu ROM | *Mario Party 3*, la de Estados Unidos. Los guiones la reconocen por su contenido |
+| Una Xbox | Series X o Series S, en modo desarrollador |
+
+## Lo que hubo que resolver
+
+Esto es lo que costó tiempo. La receta ya se ocupa de todo:
+
+| | Síntoma | Arreglo |
 |---|---|---|
-| [#43](https://github.com/n64hub/mario-party-3-recomp/issues/43) | Todo lo plano se dibujaba pálido y quemado: el juego apaga la corrección de gamma del N64 al arrancar y esa llamada no llegaba al código recompilado | **Arreglado** por su autor el mismo día, en la v0.2.7. Midiendo la misma escena antes y después, la versión vieja es exactamente la nueva elevada a 1/2,2 — el exponente que mejor ajusta es **0,455**, con 0,21 niveles de error medio sobre 256 |
-| [#48](https://github.com/n64hub/mario-party-3-recomp/issues/48) | El barrido del cambio de turno no se dibuja, así que se ven las casillas del tablero irse de grupo en grupo | **Arreglado** en la v0.2.9 |
-| [#49](https://github.com/n64hub/mario-party-3-recomp/issues/49) | Los minijuegos se estiran en vez de quedarse en 4:3, y un par de ellos se vuelven muy difíciles de jugar | **Arreglado** en la v0.2.8, con `RT64_SCISSOR_INSIDE_FRAMEBUFFER` |
-| [#52](https://github.com/n64hub/mario-party-3-recomp/issues/52) | El tablero se redibujaba encogido a 4:3 en el primer paso del barrido del cambio de turno | **Arreglado** en la v0.2.10, comprobado aquí midiendo |
-| [#54](https://github.com/n64hub/mario-party-3-recomp/issues/54) | Los **personajes** siguen estrechándose a 0,75 de su ancho durante el barrido, respecto al centro de la pantalla, mientras el tablero y el decorado no | **Arreglado** en la v0.2.12. Antes del arreglo, medido en tres cambios de turno: le pasaba a todos los personajes, no solo al que juega, y aguantaba tanto con Vulkan como con la interpolación apagada. Comprobado aquí jugando un cambio de turno con la v0.2.13 |
-| [#55](https://github.com/n64hub/mario-party-3-recomp/issues/55) | Con la interpolación encendida, los personajes se dibujan en el sitio de sus vecinos durante la cinemática de apertura | **Arreglado** en la v0.2.11. Comprobado aquí midiendo la misma escena con la v0.2.13 y la interpolación encendida, que es la condición del fallo: el zigzag del vestido de Peach cae de **0,54** de la mediana a **0,009**, y la diferencia media por píxel entre fotogramas seguidos de **6,40** a **0,90** |
+| 1 | La consola solo abre aplicaciones UWP, y el juego es un programa de Windows | Se compila como bibliotecas, y una entrada propia lo abre, con SDL2 y Direct3D 12 |
+| 2 | Se cierra antes de tener ventana: `SDL not built with haptic (force feedback) support` | El SDL2 de la consola viene sin la parte de vibración (*haptic*), y al pedírsela falla todo lo que se le pide a la vez, también los mandos. No se le pide |
+| 3 | El juego busca la ROM en una carpeta a la que nadie puede llegar | Todo lo tuyo va a `LocalState`, que enseña el portal de la consola |
+| 4 | Superficies en negro, ya desde la apertura | El compilador de sombreadores de la consola da al revés qué cara de cada triángulo se ve (`SV_IsFrontFace`) |
+| 5 | Una escena puede parar el juego 200 segundos | Unas texturas piden un sombreador enorme. Se dibujan con el normal |
+| 6 | Motas, rayitas y una línea fina en las juntas de los dibujos | El suavizado de bordes mira dos puntos de cada píxel, y el segundo caía más lejos del centro de lo que mira la consola: a ratos no lo pintaba nadie. Ahora caben los dos |
+| 7 | No hay forma de ver por qué falla, ni de probarlo sin alguien al mando | Deja escrito lo que hace en archivos de texto, y lee otros: [interruptores para hacer pruebas](docs/HOW-IT-WORKS.es.md#interruptores-para-hacer-pruebas) |
+| 8 | El paquete no cabe, aunque hay sitio | La primera instalación pasa por una zona pequeña de la consola. Entra primero un paquete mínimo, y el de verdad después, como actualización |
 
-**Lo que NO se afirma aquí:** que una partida entera corra limpia de principio a fin.
+[HOW-IT-WORKS.es.md](docs/HOW-IT-WORKS.es.md) tiene el detalle.
 
-⚠ **Y un arreglo que esta receta no recibe gratis.** La v0.2.13 arregla que el juego no arranque
-en un PC con poca memoria libre ([#62](https://github.com/n64hub/mario-party-3-recomp/issues/62),
-reportado por otra persona), y su **único** cambio es subir `lib/N64Recomp-browser`: el arreglo en
-sí viaja dentro del `patches/N64ModernRuntime.patch` de ese submódulo —un parche que esta receta
-**sella sin aplicar** (trampa 4)—. Para el appx no cambia nada, porque el parche UWP ya recorta la
-reserva de RDRAM a 512 MB; para un `.exe` de escritorio construido del mismo árbol, no está.
-**Cuando una versión del juego no mueve más que ese submódulo, hay que leer su `patches/` antes de
-dar el salto por vacío.**
+## La versión del juego
 
-## Qué es este repositorio
+Es la **v0.2.13**, la que se ha jugado en las consolas. Sus autores publican versiones nuevas muy a menudo —el 2026-12-30 iban por la
+v0.2.160—, y esta receta no las sigue: los cambios de `patches/` están escritos sobre la v0.2.13.
 
-**Una receta, no un producto.** Aquí no hay ROM, ni código recompilado, ni ejecutable, ni
-`.msix` — y eso es a propósito, no un descuido.
-
-| Pieza | Qué es |
-|---|---|
-| [`tools/compilar.ps1`](tools/compilar.ps1) | **La receta entera**, en seis pasos que se pueden repetir de uno en uno: ROM, recompilar, parchear, la compilación de escritorio, bibliotecas estáticas, appx. Con el *porqué* de cada decisión al lado |
-| [`tools/parche_uwp_build.py`](tools/parche_uwp_build.py) | Los tres cambios que necesita **el juego mismo**: la opción `UWP_BUILD`, el renombrado de `main()` y el `SDL_INIT_HAPTIC`. Por anclas exactas, idempotente |
-| [`tools/resolver_conflictos.py`](tools/resolver_conflictos.py) | Los cuatro conflictos que dan los parches UWP de worleydl sobre este árbol, y por qué los cuatro se resuelven igual: **quedándose con los dos lados** |
-| [`tools/sellar.cmake`](tools/sellar.cmake) | Vuelve a sellar los parches de la web de `N64Recomp-browser` para que el siguiente configure no intente ponerlos otra vez y muera |
-| [`docs/HOW-IT-WORKS.es.md`](docs/HOW-IT-WORKS.es.md) | Las dos compilaciones, y las diez trampas que costaron tiempo de verdad |
-| [`docs/INSTALL.es.md`](docs/INSTALL.es.md) | Qué hace falta, los seis comandos, y cómo llega a la consola |
-
-A diferencia de casi todos los ports de este catálogo, **aquí sí se publican los cambios al
-juego**: el juego es GPL-3.0, así que su código se puede citar. Cuánto se cita, qué y de dónde,
-está medido en [`NOTICE.es.md`](NOTICE.es.md).
-
-## Las dos cosas que hay que entender antes de empezar
-
-**1. El generador de Visual Studio NO vale para las bibliotecas del juego.** MSBuild solo tiene
-el toolset `v143` para «Application Type = UWP», no `ClangCL`, así que `-T ClangCL` con
-`WindowsStore` da `error MSB8020`; y con `cl.exe` se cae el ecosistema entero, que está escrito
-para clang (`-Wno-*` en ultramodern y recompinput, `C4146` como error en rabbitizer). Lo correcto
-es **Ninja + clang-cl**, con las bibliotecas como objetivo de **escritorio**: lo que las vuelve
-UWP es la macro `_UWP` que definen los parches. El único proyecto `WindowsStore` de verdad es el
-del appx.
-
-**2. El trabajo de plataforma viene de los forks de worleydl**, no de aquí: `rt64-dev` (rama
-`uwp-dk64`), `N64ModernRuntime-dev` (`uwp-rebase`), `RecompFrontend-dev` (`uwp-compat`) y el
-paquete [`worleydl/uwp-dep`](https://github.com/worleydl/uwp-dep). ⚠ Ese paquete **tiene una rama
-por motor**: para esta familia es `rt64`, no el commit que fija el fork de Star Fox 64, cuyo
-`libuwp` no exporta `uwp_PickMultipleFiles` y deja el enlace a medias.
-
-**Y la buena noticia, que es lo que convirtió este port en el trabajo de una tarde:** Mario Party
-fija `rt64` en `5473732`, `N64ModernRuntime` en `cdf5abb` y `RecompFrontend` en `b2c5c18` —a uno
-o dos commits de aquello contra lo que están hechos los parches de worleydl—. Tres de los cuatro
-aplican con `--3way`; el cuarto no da ni un conflicto.
-
-## Las trampas
-
-Todas salieron en la consola. Están desarrolladas en
-[`docs/HOW-IT-WORKS.es.md`](docs/HOW-IT-WORKS.es.md); la lista corta:
-
-| | Qué pasa |
-|---|---|
-| 1 | **`patches/` necesita un clang con backend MIPS.** El clang-cl de Visual Studio no lo trae |
-| 2 | ⚠ **Pero el enlazador no puede ser LLD 22**: ya no acepta `-nostdlib`, que es lo que pasa `patches/Makefile`. LLD 19 sí |
-| 3 | ⚠ **`vcvars64.bat` rehace el `PATH` y deja fuera el git de Windows.** El de MSYS2 contesta en rutas Unix, `apply.cmake` no encuentra su sello y el configure muere en una fusión a tres bandas |
-| 4 | ⚠ **El sello de los parches de la web caduca** en cuanto el parche UWP toca los mismos archivos. Hay que volver a sellar antes de cada configure |
-| 5 | **`git apply --3way` pide el estado en el índice**: `add -A` antes… y `reset` después, o se rompe la trampa 4 |
-| 6 | **Un símbolo duplicado entre el parche y el juego** (`osPfsIsPlug_recomp`). Manda el del juego |
-| 7 | **`AddVectoredExceptionHandler` no se declara para UWP** — `error C3861`. Se declara a mano |
-| 8 | ⚠ **`SDL_INIT_HAPTIC` no existe en el SDL de WinRT**, y `SDL_Init` devuelve -1 **para todo el conjunto**, así que la ventana no se crea nunca |
-| 9 | ⚠ **El modo portátil no sirve para la carpeta de datos.** `FOLDERID_LocalAppData` devuelve una carpeta que el Device Portal no expone; tiene que ser `LocalFolder` |
-| 10 | **Para probar sin nadie delante de la consola** hacen falta dos interruptores, y los dos son **archivos** de `LocalState` |
-
-## Qué no es
-
-Ni **ROM**, ni código recompilado, ni ejecutable, ni appx, ni arte del juego. Tampoco los parches
-de worleydl —están en sus repositorios—, ni el paquete UWP, ni el propio proyecto envoltorio
-`uwp/`, que deriva del suyo. Lo que hay aquí es la receta, las cuatro herramientas y el registro
-de lo que salió mal.
+Al jugarlo para este port salieron seis fallos que eran del propio juego, también en el PC: los colores pálidos
+([#43](https://github.com/n64hub/mario-party-3-recomp/issues/43)), la cortina entre turnos
+([#48](https://github.com/n64hub/mario-party-3-recomp/issues/48), [#52](https://github.com/n64hub/mario-party-3-recomp/issues/52),
+[#54](https://github.com/n64hub/mario-party-3-recomp/issues/54)), los minijuegos estirados
+([#49](https://github.com/n64hub/mario-party-3-recomp/issues/49)) y unos personajes que se cambiaban de sitio
+([#55](https://github.com/n64hub/mario-party-3-recomp/issues/55)). Sus autores arreglaron los seis, y la v0.2.13 los trae arreglados.
 
 ## Créditos y licencia
 
-**Casi nada de lo que hace que esto funcione es nuestro.** Este repositorio es una receta que une el trabajo de otros; sin cualquiera de estas piezas no habría port.
+**Casi nada de lo que hace que esto funcione es nuestro.** Este repositorio es una receta que junta el trabajo de otras personas; sin
+cualquiera de estas piezas no habría port.
 
 | Qué hace | Quién lo hizo | Licencia |
 |---|---|---|
-| **[mario-party-3-recomp](https://github.com/n64hub/mario-party-3-recomp)** — recompila *Mario Party 3* | **n64hub** | GPL-3.0 |
-| **[mario-party-engine](https://github.com/n64hub/mario-party-engine)** — el motor que comparten las recompilaciones de Mario Party | **n64hub** | GPL-3.0 |
-| **[uwp-dep](https://github.com/worleydl/uwp-dep)** — Dawn, SDL3, nod y dxcompiler **compilados para UWP**: la única razón por la que algo de esto corre en una Xbox | **Daniel Worley** (worleydl) | libuwp: zlib, © 2025 |
-| **[N64ModernRuntime](https://github.com/N64Recomp/N64ModernRuntime)** — el runtime sobre el que corren esas recompilaciones | the **N64Recomp** project | GPL-3.0 |
-| **[RecompFrontend](https://github.com/N64Recomp/RecompFrontend)** — los menús y la configuración dentro del juego | the **N64Recomp** project | GPL-3.0 |
-| **[N64Recomp](https://github.com/N64Recomp/N64Recomp)** — recompila estáticamente juegos de N64 a ejecutables nativos | **Mr-Wiseguy** and the N64Recomp project | MIT |
-| **[rt64](https://github.com/rt64/rt64)** — el renderizador de N64, con sus mejoras | the **RT64** project | MIT |
-| **[SDL](https://github.com/libsdl-org/SDL)** — ventana, mando y audio | **Sam Lantinga** and the SDL contributors | zlib |
+| **[Mario Party 3: Recompiled](https://github.com/n64hub/mario-party-3-recomp)**, **[mario-party-engine](https://github.com/n64hub/mario-party-engine)** y **[N64Recomp-browser](https://github.com/n64hub/N64Recomp-browser)** — el juego, lo que comparte con los otros *Mario Party*, y los cambios que necesita en las bibliotecas de abajo | **n64hub**: AmazingAlek, Fridolin86, clintosfan y quienes han colaborado, con Claude | GPL-3.0 |
+| **[La decompilación del juego](https://github.com/mariopartyrd/marioparty3)**, de donde salen los nombres de sus funciones, y **[su primera recompilación](https://github.com/Rainchus/MarioParty3-Recomp)** | **Rainchus** y quienes han colaborado en cada una | cada una, la suya |
+| **Lo que hace falta para la consola**: [uwp-dep](https://github.com/worleydl/uwp-dep), con SDL2 y lo demás ya compilado, y sus versiones de [RT64](https://github.com/worleydl/rt64-dev), [plume](https://github.com/worleydl/plume-uwp), [N64ModernRuntime](https://github.com/worleydl/N64ModernRuntime-dev) y [RecompFrontend](https://github.com/worleydl/RecompFrontend-dev), de donde sale casi todo lo que cambian nuestros parches en ellas | **Daniel Worley** | la de cada proyecto; la de libuwp, zlib |
+| **[N64Recomp](https://github.com/N64Recomp/N64Recomp)** — pasa a C el código de una ROM | **Wiseguy** y quienes han colaborado | MIT |
+| **[N64ModernRuntime](https://github.com/N64Recomp/N64ModernRuntime)** y **[RecompFrontend](https://github.com/N64Recomp/RecompFrontend)** — hacen de sistema de la N64, y ponen los menús y los mandos | **Wiseguy** y quienes han colaborado | GPL-3.0 |
+| **[RT64](https://github.com/rt64/rt64)** y **[plume](https://github.com/renderbag/plume)** — dibujan | **Dario** y quienes han colaborado | MIT |
+| **[RmlUi](https://github.com/mikke89/RmlUi)**, **[LunaSVG](https://github.com/sammycage/lunasvg)** y **[FreeType](https://freetype.org)** — las páginas, los dibujos y las letras de los menús | el **equipo de RmlUi**; **Samuel Ugochukwu**; el **proyecto FreeType** | MIT; MIT; FTL |
+| **[SDL](https://github.com/libsdl-org/SDL)** — mandos, sonido y ventana | **Sam Lantinga** y los colaboradores de SDL | zlib |
+| **[PromptFont](https://shinmera.com/promptfont/)** — los dibujos de los botones | **Yukari «Shinmera» Hafner** | OFL |
+| **[Zig](https://ziglang.org)** — trae el clang que compila para la N64. No va en el paquete | la **Zig Software Foundation**, y los colaboradores de LLVM | MIT, y la de LLVM |
 
-Mención especial a **Daniel Worley**: las compilaciones UWP de `uwp-dep` son lo que hace posible este port a Xbox. No las hicimos nosotros, las usamos.
+**La entrada para la consola, los guiones y esta documentación** son de **Recompilaciones**, bajo la misma licencia que el juego, la
+[GPL-3.0](LICENSE).
 
-**La receta de empaquetado, las herramientas y esta documentación** son de **Recompilaciones**.
+Ninguna de estas personas hizo esta versión para la Xbox. Si algo falla en la consola,
+[dilo aquí](https://github.com/jajdp/marioparty3-xbox/issues), y no a ellas.
 
-
-Receta y herramientas de **Recompilaciones**, bajo **[GPL-3.0](LICENSE)** —la licencia del
-proyecto del juego que esta receta parchea,
-[`n64hub/mario-party-3-recomp`](https://github.com/n64hub/mario-party-3-recomp), y la de
-[N64ModernRuntime](https://github.com/N64Recomp/N64ModernRuntime) y
-[RecompFrontend](https://github.com/N64Recomp/RecompFrontend), de los que las resoluciones de
-conflictos citan algunas líneas—. [N64Recomp](https://github.com/N64Recomp/N64Recomp) y
-[RT64](https://github.com/rt64/rt64) son MIT. Los forks UWP sobre los que se apoya la receta son
-de **worleydl**.
-
-El proyecto del juego está **escrito por IA** y lo dice él mismo; lo dirige y lo prueba una
-persona. Esa es la declaración de sus autores, no una afirmación de aquí.
-
-*Mario Party 3* es © Nintendo / Hudson Soft. Este proyecto no está afiliado con ellos, ni con
-Microsoft, ni con los autores de N64Recomp, RT64, el proyecto del juego o los forks UWP.
-Titulares de derechos: **jajdpmail@gmail.com**.
+*Mario Party* es © Nintendo / Hudson Soft. Este proyecto no está afiliado con ellos, ni con Microsoft, ni con los autores de los proyectos de
+arriba, y no distribuye nada que les pertenezca: mira [`NOTICE.es.md`](NOTICE.es.md). Los titulares de derechos pueden escribir a
+**jajdpmail@gmail.com**.
