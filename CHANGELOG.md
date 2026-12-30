@@ -5,6 +5,15 @@ All notable changes to this repository. Dates are `YYYY-MM-DD`.
 This file is not translated: it is a historical record that grows with each version, and
 translating it would mean two histories that drift apart.
 
+## [1.1.1] — 2026-12-30
+
+### Fixed
+
+- **`LICENSE` said that none of Daniel Worley's changes were here**, and since 1.1.0 there are: `patches/` carries some of them. It now says what the
+  license covers, whose the other lines are, and has the MIT notices of RT64 and plume. `NOTICE.md`, which measures it, was already right.
+
+The recipe, the patches and the guide are the same as in 1.1.0.
+
 ## [1.1.0] — 2026-12-30
 
 **The recipe, made again: the one before could not be followed.** Tried from an empty folder, it stopped at the step that puts in the patches, which
